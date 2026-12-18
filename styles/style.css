@@ -1,0 +1,83 @@
+:root{
+    --primary-color: #002395;
+    --secondary-color: #fff;
+    --tertiary-color: #f5f5f5;
+    --hover-color: #e4e4e4;
+    --text-color: #000;
+    --bg-color: #fff;
+    --shadow-color: #00000099;
+    --font-family: "Space Grotesk", sans-serif;
+}
+
+[data-theme="urbanrescue"]{
+    --primary-color: #e6af2e;     /* safety orange: title */
+    --secondary-color: #1b2639;   /* header gradient, light end */
+    --tertiary-color: rgb(23, 26, 31);    /* header gradient, dark end */
+    --hover-color: #3a3f47;
+    --text-color: #fff;
+    --bg-color: #14161a;
+    --shadow-color: #00000099;
+}
+html, body{
+    margin: 0;
+    background-color: var(--bg-color);
+}
+
+header{
+    width: 100vw;
+    height: 11vh;
+    background-image: linear-gradient(315deg, var(--tertiary-color), var(--secondary-color));
+    border-radius: 0px 0px 22px 22px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 3px 3px 6px var(--shadow-color);
+    }
+
+.headerImg{
+    height: 90%;
+    margin: 2px 6px;
+}
+
+.JesuitRoboticsTitle{
+    font-family: var(--font-family);
+    color: var(--primary-color);
+    font-weight: 800;
+    font-size: 29px;
+    width: fit-content;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.JesuitRoboticsTitle .spread{
+    display: flex;
+    justify-content: space-between;
+}
+
+.tabsContainer{
+    flex: 1;
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.tab{
+    user-select: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    min-width: 70px;
+    color: var(--text-color);
+    text-align: center;
+    padding: 0px 10px;
+    font-size: 20px;
+    font-family: var(--font-family);
+    border-radius: 20px;
+}
+
+.tab:hover{
+    background-color: var(--hover-color);
+    cursor: pointer;
+}
