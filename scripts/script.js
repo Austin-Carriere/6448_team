@@ -8,3 +8,44 @@ fetch("/api/content")
         });
     })
     .catch(() => {});   // on failure, the default text in the HTML stays
+
+
+let autoTyperSayings = [
+    "the oldest team in Louisiana.",
+    "bringing STEM to everyone.",
+    "from the heart of New Orleans.",
+    "innovating for the future.",
+];
+let autoTyperIndex = 0;
+let curCharIndex = 0;
+let pauseAfterTyping = true;
+
+const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+async function autoTyperLoop(){
+    const autoTyperBox = document.querySelector(".autoTyper");
+
+    const atEndOfSaying = autoTyperSayings[autoTyperIndex].length <= curCharIndex;
+    const isEmpty = autoTyperBox.textContent.trim() === "";
+    
+    if (!atEndOfSaying){
+        pauseAfterTyping = true;
+        autoTyperBox.append(autoTyperSayings[autoTyperIndex].charAt(curCharIndex));
+        curCharIndex++;
+        await sleep(40*Math.random() + 70);// Adjust the speed of the typing effect
+    } else {
+        if (pauseAfterTyping){
+            pauseAfterTyping = false;
+            await sleep(500);
+        }
+        autoTyperBox.textContent = autoTyperBox.textContent.slice(0, -1);
+
+        if (isEmpty){
+        curCharIndex = 0; 
+        autoTyperIndex === autoTyperSayings.length-1 ? autoTyperIndex = 0: autoTyperIndex++;
+        }
+        await sleep(20*Math.random() + 30);
+    }
+    requestAnimationFrame(autoTyperLoop);
+}
+autoTyperLoop();
