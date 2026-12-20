@@ -107,6 +107,7 @@ footer img{
     font-family: var(--font-family);
     border-radius: 20px;
     transition: all 0.2s ease-in;
+    text-decoration: none;
 }
 
 .tab:hover{

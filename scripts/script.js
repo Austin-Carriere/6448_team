@@ -18,7 +18,8 @@ let autoTyperSayings = [
     "Men of faith and Men for others.",
     "Go Jays!"
 ];
-let autoTyperIndex = 0;
+
+let autoTyperIndex = Math.floor((autoTyperSayings.length-1) * Math.random());
 let curCharIndex = 0;
 let pauseAfterTyping = true;
 
