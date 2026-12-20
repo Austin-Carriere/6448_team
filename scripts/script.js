@@ -15,6 +15,7 @@ let autoTyperSayings = [
     "bringing STEM to everyone.",
     "from the heart of New Orleans.",
     "innovating for the future.",
+    "Men of faith and Men for others."
 ];
 let autoTyperIndex = 0;
 let curCharIndex = 0;
