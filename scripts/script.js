@@ -15,7 +15,8 @@ let autoTyperSayings = [
     "bringing STEM to everyone.",
     "from the heart of New Orleans.",
     "innovating for the future.",
-    "Men of faith and Men for others."
+    "Men of faith and Men for others.",
+    "Go Jays!"
 ];
 let autoTyperIndex = 0;
 let curCharIndex = 0;
@@ -37,10 +38,12 @@ async function autoTyperLoop(){
     } else {
         if (pauseAfterTyping){
             pauseAfterTyping = false;
-            await sleep(500);
+            autoTyperBox.classList.remove("typing");
+            await sleep(500*Math.random() + 1400);
+            autoTyperBox.classList.add("typing");
         }
         autoTyperBox.textContent = autoTyperBox.textContent.slice(0, -1);
-
+        
         if (isEmpty){
         curCharIndex = 0; 
         autoTyperIndex === autoTyperSayings.length-1 ? autoTyperIndex = 0: autoTyperIndex++;

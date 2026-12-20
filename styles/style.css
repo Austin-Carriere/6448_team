@@ -89,7 +89,8 @@ footer img{
     display: flex;
     flex-direction: row-reverse;
     align-items: center;
-    margin: 0px 10px
+    margin: 0px 20px
+
 }
 
 .tab{
@@ -143,6 +144,30 @@ footer img{
     padding: 20px;
     border-radius: 25px;
     border: var(--primary-color) 5px dashed;
+}
+
+.autoTyper::after{
+    content: "";
+    display: inline-block;
+    width: 0.1em;
+    height: 0.95em;
+    margin-left: 0.08em;
+    background: currentColor;       /* matches the text color, so it works in any theme */
+    vertical-align: -0.1em;
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink{
+    50%{ opacity: 0; }
+}
+
+/* Stay solid while letters are being typed, like a real cursor */
+.autoTyper.typing::after{
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .autoTyper::after{ animation: none; }
 }
 
 .autoTyperContainer img{
