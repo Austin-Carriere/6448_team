@@ -121,6 +121,7 @@ footer img{
 }
 
 .main{
+    overflow-x: hidden;
     padding-top: 11vh;
     width: 100%;
     overflow-y: auto;

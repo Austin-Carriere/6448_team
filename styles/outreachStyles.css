@@ -1,0 +1,78 @@
+.OutreachExamplesContainer{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    margin: 50px 0px;
+    padding: 10px;
+}
+
+.OutreachExample{
+    display: flex;
+}
+
+.OutreachExample img{
+    max-width: 30%;
+}
+
+.treadTrack{
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 34px 24px;
+    background:
+        repeating-linear-gradient(90deg, var(--primary-color) 0 14px, transparent 14px 20px) top / 100% 10px no-repeat,
+        repeating-linear-gradient(90deg, var(--primary-color) 0 14px, transparent 14px 20px) bottom / 100% 10px no-repeat;
+    background-attachment: local;   /* treads scroll along with the photos */
+}
+
+.treadTrack figure{
+    position: relative;
+    flex: 0 0 min(75vw, 340px);
+    margin: 0;
+    scroll-snap-align: center;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.treadTrack img{
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    filter: grayscale(1);
+    transition: filter 0.3s ease-in;
+}
+
+/* blue tint layer that fades out on hover */
+.treadTrack figure::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--primary-color);
+    mix-blend-mode: multiply;
+    opacity: 0.75;
+    pointer-events: none;
+    transition: opacity 0.2s ease-in;
+}
+
+.treadTrack figure:hover img{
+    filter: none;
+}
+
+.treadTrack figure:hover::after{
+    opacity: 0;
+}
+
+.treadTrack figcaption{
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 20px 12px 10px;
+    color: #fff;
+    font-family: var(--font-family);
+    background: linear-gradient(transparent, #000000aa);
+    z-index: 1;
+}
