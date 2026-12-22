@@ -76,3 +76,81 @@
     background: linear-gradient(transparent, #000000aa);
     z-index: 1;
 }
+
+.NumContainer{
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+    margin: 130px 0;
+    /* no font-size here */
+}
+/* The window */
+.DrumCounter{
+    font-size: 64px;                 /* everything below is in em, so this scales the whole counter */
+    position: relative;
+    display: flex;
+    height: 1em;                     /* shows exactly one digit tall */
+    overflow: hidden;
+    border-radius: 0.12em;
+    background: var(--secondary-color);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    font-weight: 700;
+    box-shadow:
+        inset 0 0 0.15em #000000aa,
+        0 0 0 0.05em #001a70,
+        2px 3px 6px var(--shadow-color);
+}
+
+/* One column of digits per place value */
+.DrumSlide{
+    width: 1ch;                      /* narrow enough that each digit wraps onto its own line */
+    padding: 0 0.1em;
+    line-height: 1;                  /* each digit is exactly 1em tall */
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    translate: 0 calc(var(--digit, 0) * -1em);
+    transition: translate 1.5s cubic-bezier(0.3, 1.3, 0.5, 1);   /* slight overshoot, like a mechanical settle */
+}
+
+.DrumSlide + .DrumSlide{
+    border-left: 3px solid var(--primary-color);
+}
+
+@media (prefers-reduced-motion: reduce){
+    .DrumSlide{ transition: none; }
+}
+
+.DrumContainer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: fit-content;
+    padding: 20px 28px;
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+    font-family: var(--font-family);
+    border-radius: 18px;
+    box-shadow: 2px 3px 6px var(--shadow-color);
+    border: var(--text-color) 5px solid
+}
+
+.DrumTitle{
+    font-size: 26px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.DrumDigit{
+    height: 1em;
+    overflow: hidden;
+}
+
+.DrumDigit + .DrumDigit{
+    border-left: 3px solid var(--primary-color);
+}
+
+.DrumContainer + .DrumContainer{
+    margin-left: 10vw;
+}

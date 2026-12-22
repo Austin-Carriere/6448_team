@@ -8,6 +8,7 @@
     --bg-color: #fff;
     --shadow-color: #00000070;
     --font-family: "Space Grotesk", sans-serif;
+    --digit: 0;
 }
 
 [data-theme="urbanrescue"]{
