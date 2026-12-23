@@ -11,21 +11,52 @@ fetch("/api/content")
         document.querySelectorAll("[data-counter]").forEach(counter => {
             buildCounter(counter, content[counter.dataset.counter] || counter.dataset.fallback);
         });
-
-        document.querySelectorAll("[data-image]").forEach(async (img) => {
-    try {
-        const res = await fetch(`/api/images?gallery=${encodeURIComponent(img.dataset.image)}`);
-        if (!res.ok) return;
-        const [photo] = await res.json();   // first photo in that gallery
-        if (!photo) return;                 // nothing uploaded, keep the default
-
-        img.src = `/images/${photo.file}`;
-        if (photo.alt) img.alt = photo.alt;
-    } catch {
-        // on failure, the default image stays
-    }
 });
-    });
+
+const galleryCache = new Map();
+
+// One request per gallery name, even if several elements use it
+function getGallery(name) {
+    if (!galleryCache.has(name)) {
+        galleryCache.set(name,
+            fetch(`/api/images?gallery=${encodeURIComponent(name)}`)
+                .then(res => res.ok ? res.json() : [])
+                .catch(() => [])
+        );
+    }
+    return galleryCache.get(name);
+}
+
+function buildFigure({ file, alt, caption }) {
+    const figure = document.createElement("figure");
+    const img = document.createElement("img");
+    img.src = `/images/${file}`;
+    img.alt = alt;
+    img.loading = "lazy";
+    figure.append(img);
+
+    if (caption) {
+        const cap = document.createElement("figcaption");
+        cap.textContent = caption;
+        figure.append(cap);
+    }
+    return figure;
+}
+
+// Fill every gallery container with all of its photos
+document.querySelectorAll("[data-gallery]").forEach(async (container) => {
+    const photos = await getGallery(container.dataset.gallery);
+    if (photos.length === 0) return;   // nothing uploaded, keep the defaults
+    container.replaceChildren(...photos.map(buildFigure));
+});
+
+// Single image spots use the same data: the first photo in the gallery
+document.querySelectorAll("[data-image]").forEach(async (img) => {
+    const [photo] = await getGallery(img.dataset.image);
+    if (!photo) return;
+    img.src = `/images/${photo.file}`;
+    if (photo.alt) img.alt = photo.alt;
+});
 
     
 
@@ -72,7 +103,8 @@ async function autoTyperLoop(){
     }
     requestAnimationFrame(autoTyperLoop);
 }
-autoTyperLoop();
+if (document.querySelector(".autoTyper") != null) autoTyperLoop();
+
 
 const DIGITS = "0 1 2 3 4 5 6 7 8 9";
 
@@ -110,5 +142,33 @@ function buildCounter(counter, rawValue) {
 }
 
 class OutreachExample{
+    constructor(title, content, logo, galleryName, onsitelogo){
+        this.title = title;
+        this.content = content;
+        this.logo = logo;
+        this.galleryName = galleryName;
+        this.onsitelogo = onsitelogo;
 
+        this.element = this.createElement();
+    }
+
+    createElement(){    
+        const template = document.querySelector("#OutreachExampleTemplate");
+        const example = template.content.cloneNode(true).querySelector(".Example");
+        const logo = example.querySelector(".OutreachExample img");
+        const title = example.querySelector("#ExampleTitle");
+        const content = example.querySelector(".OutreachExample div");
+        const gallery = example.querySelector(".gallery");
+
+        title.textContent = this.title;
+        logo.setAttribute("src", this.onsitelogo);
+        logo.setAttribute("data-image", this.logo);
+        content.setAttribute("data-content", this.content);
+        gallery.setAttribute("data-gallery", this.galleryName);
+        document.querySelector(".OutreachExamplesContainer").append(example);
+        return example;
+    }
+    
 }
+
+new OutreachExample("Urban Rescue", "outreach.urbanrescue.body", "outreach.urbanRescue.logo", "outreach.urbanRescue.gallery", "./On-Site-images/urban-rescue-logo.png");
