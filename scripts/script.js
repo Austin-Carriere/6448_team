@@ -11,7 +11,23 @@ fetch("/api/content")
         document.querySelectorAll("[data-counter]").forEach(counter => {
             buildCounter(counter, content[counter.dataset.counter] || counter.dataset.fallback);
         });
+
+        document.querySelectorAll("[data-image]").forEach(async (img) => {
+    try {
+        const res = await fetch(`/api/images?gallery=${encodeURIComponent(img.dataset.image)}`);
+        if (!res.ok) return;
+        const [photo] = await res.json();   // first photo in that gallery
+        if (!photo) return;                 // nothing uploaded, keep the default
+
+        img.src = `/images/${photo.file}`;
+        if (photo.alt) img.alt = photo.alt;
+    } catch {
+        // on failure, the default image stays
+    }
+});
     });
+
+    
 
 let autoTyperSayings = [
     "the oldest team in Louisiana.",
