@@ -36,13 +36,13 @@
                     <h1 class="SectionHeader" data-content="outreach.intro.title">What is outreach?</h1>
                     <section class="SectionBody" data-content="outreach.intro.body">Outreach is the word used by FIRST to mean extending STEM and FIRST values, resources, and support beyond your own team to grow the community and inspire others</section>
                 </div>
-                <img class="SectionImg" width="30%" style="max-height: 500px;" alt="a picture of Jesuit HighSchool's campus" src="./images/Urban Rescue(What is Outreach).jpg">
+                <img class="SectionImg" style="max-width: 700px; min-width: 40%;" alt="a picture of Jesuit HighSchool's campus" src="./images/Urban Rescue(What is Outreach).jpg">
             </div>
          </div> 
 
          <div class="NumContainer">
             <div class="DrumContainer">
-                <div class="DrumTitle">Number of Man Hours</div>
+                <div class="DrumTitle">Total Hours</div>
             <div data-counter="outreachCounter.manHours" data-fallback="125" class="DrumCounter"></div>
             </div>
             <div class="DrumContainer">
@@ -52,24 +52,6 @@
          </div>
           
          <div class="OutreachExamplesContainer">
-         <div class="SectionHeader" data-content="outreach.outreachExamples.title">Our Outreach</div>
-
-        <div class="OutreachExample">
-            <img src="./images/urban-rescue-logo.png">
-            <div data-content="outreach.urbanrescue.body" style="height: fit-content; width: fit-content; margin: 40px 0;" class="SectionBody">Explanation</div>
-        </div>
-
-        <section class="gallery">
-    <div class="treadTrack" tabindex="0" aria-label="Team photo gallery">
-        <figure>
-            <img src="./images/Jesuit Campus.image.webp" alt="Describe the photo" loading="lazy">
-            <figcaption>Caption here</figcaption>
-        </figure>
-        <figure>
-            <img src="./images/Urban Rescue(What is Outreach).jpg" alt="Describe the photo" loading="lazy">
-            <figcaption>Caption here</figcaption>
-        </figure>
-        <!-- more figures -->
         </div>
     </section>
 </div>
@@ -81,5 +63,25 @@
     </footer> 
 </body>
 </html>
+
+<template id="OutreachExampleTemplate">
+    <div class="SectionHeader" data-content="outreach.outreachExamples.title">Our Outreach</div>
+
+        <div class="OutreachExample">
+            <img src="./images/urban-rescue-logo.png">
+            <div data-content="outreach.urbanrescue.body" style="height: fit-content; width: fit-content; margin: 40px 0;" class="SectionBody">Explanation</div>
+        </div>
+
+        <section class="gallery">
+    <div class="treadTrack" tabindex="0" aria-label="Team photo gallery">
+        <figure>
+            <img src="" alt="Describe the photo" loading="lazy">
+            <figcaption></figcaption>
+        </figure>
+        <figure>
+            <img src="./images/Urban Rescue(What is Outreach).jpg" alt="Describe the photo" loading="lazy">
+            <figcaption>Caption here</figcaption>
+        </figure>
+</template>
 
 <!--To make the text mutable from the server do data-content = "this.is.an.example"-->

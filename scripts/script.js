@@ -92,3 +92,7 @@ function buildCounter(counter, rawValue) {
 
     observer.observe(counter);
 }
+
+class OutreachExample{
+
+}

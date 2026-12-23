@@ -86,7 +86,7 @@
 }
 /* The window */
 .DrumCounter{
-
+    user-select: none;
     font-size:  min(10vw, 140px);;                 /* everything below is in em, so this scales the whole counter */
     position: relative;
     display: flex;
