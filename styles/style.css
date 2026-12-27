@@ -301,10 +301,11 @@ footer img{
 
 .deck figure[data-deep]{ opacity: 0; }       /* cards far back in the pile */
 
-.deck figure.flyOut{                         /* card leaving or arriving */
+.deck figure.flyOut{
     translate: 120% -4%;
     rotate: 14deg;
     opacity: 0;
+    z-index: 20;     /* above the whole pile while it moves */
     transition: translate 0.35s ease-in, rotate 0.35s ease-in, opacity 0.35s ease-in;
 }
 
