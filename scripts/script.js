@@ -43,22 +43,23 @@ function buildFigure({ file, alt, caption }) {
     return figure;
 }
 
-// Fill every gallery container with all of its photos
-document.querySelectorAll("[data-gallery]").forEach(async (container) => {
-    const photos = await getGallery(container.dataset.gallery);
-    if (photos.length === 0) return;   // nothing uploaded, keep the defaults
-    container.replaceChildren(...photos.map(buildFigure));
-});
+function fillImages() {
+    // Fill every gallery container with all of its photos
+    document.querySelectorAll("[data-gallery]").forEach(async (container) => {
+        const photos = await getGallery(container.dataset.gallery);
+        if (photos.length === 0) return;   // nothing uploaded, keep the defaults
+        container.replaceChildren(...photos.map(buildFigure));
+    });
 
-// Single image spots use the same data: the first photo in the gallery
-document.querySelectorAll("[data-image]").forEach(async (img) => {
-    const [photo] = await getGallery(img.dataset.image);
-    if (!photo) return;
-    img.src = `/images/${photo.file}`;
-    if (photo.alt) img.alt = photo.alt;
-});
-
-    
+    // Single image spots: the first photo in the gallery
+    document.querySelectorAll("[data-image]").forEach(async (img) => {
+        const [photo] = await getGallery(img.dataset.image);
+        if (!photo) return;
+        img.src = `/images/${photo.file}`;
+        if (photo.alt) img.alt = photo.alt;
+    });
+}
+fillImages();
 
 let autoTyperSayings = [
     "the oldest team in Louisiana.",
@@ -166,6 +167,7 @@ class OutreachExample{
         content.setAttribute("data-content", this.content);
         gallery.setAttribute("data-gallery", this.galleryName);
         document.querySelector(".OutreachExamplesContainer").append(example);
+        fillImages();
         return example;
     }
     
