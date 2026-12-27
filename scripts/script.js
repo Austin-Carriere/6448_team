@@ -27,12 +27,13 @@ function getGallery(name) {
     return galleryCache.get(name);
 }
 
-function buildFigure({ file, alt, caption }) {
+function buildFigure({ file, alt, caption }, index) {
     const figure = document.createElement("figure");
     const img = document.createElement("img");
-    img.src = `/images/${file}`;
+    const url = `/images/${file}`;
+    if (index < 4) img.src = url;      // first few load now
+    else img.dataset.src = url;        // the rest load when the deck reaches them
     img.alt = alt;
-    img.loading = "lazy";
     figure.append(img);
 
     if (caption) {
@@ -46,10 +47,10 @@ function buildFigure({ file, alt, caption }) {
 function fillImages() {
     // Fill every gallery container with all of its photos
     document.querySelectorAll("[data-gallery]").forEach(async (container) => {
-        const photos = await getGallery(container.dataset.gallery);
-        if (photos.length === 0) return;   // nothing uploaded, keep the defaults
-        container.replaceChildren(...photos.map(buildFigure));
-    });
+    const photos = await getGallery(container.dataset.gallery);
+    if (photos.length > 0) container.replaceChildren(...photos.map(buildFigure));
+    initDeck(container);
+});
 
     // Single image spots: the first photo in the gallery
     document.querySelectorAll("[data-image]").forEach(async (img) => {
@@ -142,6 +143,138 @@ function buildCounter(counter, rawValue) {
     observer.observe(counter);
 }
 
+const TILTS = [-2.5, 3, -4, 2, -1.5, 4, -3, 1.5];
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+function makeButton(label, ariaLabel, onClick) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "deckBtn";
+    button.textContent = label;
+    button.setAttribute("aria-label", ariaLabel);
+    button.addEventListener("click", onClick);
+    return button;
+}
+
+function initDeck(deck) {
+    if (deck.dataset.deckReady) return;
+    const cards = [...deck.querySelectorAll(":scope > figure")];
+    const n = cards.length;
+    if (n === 0) { deck.hidden = true; return; }   // nothing to show
+    deck.dataset.deckReady = "true";
+
+    cards.forEach((card, i) => card.style.setProperty("--tilt", TILTS[i % TILTS.length]));
+
+    let top = 0;            // index of the card on top
+    let leaving = null;     // card currently flying off
+    let busy = false;
+    let count, status;
+
+    function load(card) {
+        const img = card.querySelector("img");
+        if (img && img.dataset.src) {
+            img.src = img.dataset.src;
+            delete img.dataset.src;
+        }
+    }
+
+    function layout() {
+        cards.forEach((card, i) => {
+            if (card === leaving) return;
+            const pos = (i - top + n) % n;      // 0 = top of the deck
+            card.style.setProperty("--pos", Math.min(pos, 3));
+            card.toggleAttribute("data-deep", pos >= 3);
+            card.setAttribute("aria-hidden", pos !== 0);
+            if (pos <= 3 || pos === n - 1) load(card);
+        });
+        if (count) {
+            count.textContent = `${top + 1} / ${n}`;
+            const alt = cards[top].querySelector("img")?.alt;
+            status.textContent = `Photo ${top + 1} of ${n}` + (alt ? `: ${alt}` : "");
+        }
+    }
+
+    function go(dir) {
+        if (busy || n < 2) return;
+        busy = true;
+
+        if (dir > 0) {
+            // top card flies off, then goes to the back of the deck
+            leaving = cards[top];
+            leaving.classList.add("flyOut");
+            top = (top + 1) % n;
+            layout();
+            setTimeout(() => {
+                const card = leaving;
+                card.classList.add("noAnim");
+                card.classList.remove("flyOut");
+                leaving = null;
+                layout();
+                void card.offsetWidth;
+                card.classList.remove("noAnim");
+                busy = false;
+            }, reduceMotion.matches ? 0 : 350);
+        } else {
+            // the card at the back slides in from the side onto the top
+            const incoming = cards[(top - 1 + n) % n];
+            incoming.classList.add("noAnim", "flyOut");
+            incoming.style.setProperty("--pos", 0);
+            incoming.removeAttribute("data-deep");
+            load(incoming);
+            void incoming.offsetWidth;
+            incoming.classList.remove("noAnim");
+            top = (top - 1 + n) % n;
+            layout();
+            incoming.classList.remove("flyOut");
+            setTimeout(() => { busy = false; }, reduceMotion.matches ? 0 : 400);
+        }
+    }
+
+    if (n > 1) {
+        const controls = document.createElement("div");
+        controls.className = "deckControls";
+        count = document.createElement("span");
+        count.className = "deckCount";
+        count.setAttribute("aria-hidden", "true");
+        status = document.createElement("span");
+        status.className = "srOnly";
+        status.setAttribute("aria-live", "polite");
+        controls.append(
+            makeButton("‹", "Previous photo", () => go(-1)),
+            count,
+            makeButton("›", "Next photo", () => go(1)),
+            status
+        );
+        deck.append(controls);
+
+        deck.tabIndex = 0;
+        deck.setAttribute("role", "group");
+
+        deck.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+            if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+        });
+
+        // click or tap advances; swipe left or right moves either way
+        let startX = null;
+        deck.addEventListener("pointerdown", (e) => {
+            if (e.target.closest(".deckControls")) return;
+            startX = e.clientX;
+        });
+        deck.addEventListener("pointerup", (e) => {
+            if (startX === null) return;
+            const dx = e.clientX - startX;
+            startX = null;
+            if (dx < -40) go(1);
+            else if (dx > 40) go(-1);
+            else if (Math.abs(dx) < 10) go(1);
+        });
+        deck.addEventListener("pointercancel", () => { startX = null; });
+    }
+
+    layout();
+}
+
 class OutreachExample{
     constructor(title, content, logo, galleryName, onsitelogo){
         this.title = title;
@@ -165,7 +298,7 @@ class OutreachExample{
         logo.setAttribute("src", this.onsitelogo);
         logo.setAttribute("data-image", this.logo);
         content.setAttribute("data-content", this.content);
-        gallery.setAttribute("data-gallery", this.galleryName);
+        example.querySelector(".deck").dataset.gallery = this.galleryName;
         document.querySelector(".OutreachExamplesContainer").append(example);
         fillImages();
         return example;
