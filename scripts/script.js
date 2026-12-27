@@ -291,9 +291,7 @@ class OutreachExample{
         const example = template.content.cloneNode(true).querySelector(".Example");
         const logo = example.querySelector(".OutreachExample img");
         const title = example.querySelector("#ExampleTitle");
-        const content = example.querySelector(".OutreachExample div");
-        const gallery = example.querySelector(".gallery");
-
+        const content = example.querySelector(".OutreachExample .SectionBody");
         title.textContent = this.title;
         logo.setAttribute("src", this.onsitelogo);
         logo.setAttribute("data-image", this.logo);

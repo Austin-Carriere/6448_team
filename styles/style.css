@@ -223,6 +223,18 @@ footer img{
 }
 
 /* ---- Photo deck ---- */
+.OutreachExample{
+    display: flex;
+    flex-wrap: wrap;           /* drops the deck under the text on narrow screens */
+    align-items: center;
+    gap: 32px;
+}
+
+.OutreachExample .deck{
+    flex: 0 1 440px;
+    align-self: center;        /* keeps the 4:3 shape instead of stretching to the row height */
+}
+
 .deck{
     position: relative;
     width: min(100%, 440px);
