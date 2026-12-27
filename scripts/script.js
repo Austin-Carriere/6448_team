@@ -1,3 +1,33 @@
+class OutreachExample{
+    constructor(title, content, logo, galleryName, onsitelogo){
+        this.title = title;
+        this.content = content;
+        this.logo = logo;
+        this.galleryName = galleryName;
+        this.onsitelogo = onsitelogo;
+
+        this.element = this.createElement();
+    }
+
+    createElement(){    
+        const template = document.querySelector("#OutreachExampleTemplate");
+        const example = template.content.cloneNode(true).querySelector(".Example");
+        const logo = example.querySelector(".OutreachExample img");
+        const title = example.querySelector("#ExampleTitle");
+        const content = example.querySelector(".OutreachExample div");
+        const gallery = example.querySelector(".gallery");
+
+        title.textContent = this.title;
+        logo.setAttribute("src", this.onsitelogo);
+        logo.setAttribute("data-image", this.logo);
+        content.setAttribute("data-content", this.content);
+        gallery.setAttribute("data-gallery", this.galleryName);
+        document.querySelector(".OutreachExamplesContainer").append(example);
+        return example;
+    }
+    
+}
+
 //this places all content from the database into its html element.
 fetch("/api/content")
     .then(res => res.ok ? res.json() : {})
@@ -141,34 +171,5 @@ function buildCounter(counter, rawValue) {
     observer.observe(counter);
 }
 
-class OutreachExample{
-    constructor(title, content, logo, galleryName, onsitelogo){
-        this.title = title;
-        this.content = content;
-        this.logo = logo;
-        this.galleryName = galleryName;
-        this.onsitelogo = onsitelogo;
-
-        this.element = this.createElement();
-    }
-
-    createElement(){    
-        const template = document.querySelector("#OutreachExampleTemplate");
-        const example = template.content.cloneNode(true).querySelector(".Example");
-        const logo = example.querySelector(".OutreachExample img");
-        const title = example.querySelector("#ExampleTitle");
-        const content = example.querySelector(".OutreachExample div");
-        const gallery = example.querySelector(".gallery");
-
-        title.textContent = this.title;
-        logo.setAttribute("src", this.onsitelogo);
-        logo.setAttribute("data-image", this.logo);
-        content.setAttribute("data-content", this.content);
-        gallery.setAttribute("data-gallery", this.galleryName);
-        document.querySelector(".OutreachExamplesContainer").append(example);
-        return example;
-    }
-    
-}
 
 new OutreachExample("Urban Rescue", "outreach.urbanrescue.body", "outreach.urbanRescue.logo", "outreach.urbanRescue.gallery", "./On-Site-images/urban-rescue-logo.png");
