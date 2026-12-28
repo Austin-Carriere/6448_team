@@ -210,6 +210,8 @@ footer img{
     background-color: var(--bg-color);
     border-radius: 10px;
     margin: 10px 20px;
+    flex-wrap: wrap;
+    display: flex;
 }
 
 .SectionImg{
@@ -225,7 +227,7 @@ footer img{
 /* ---- Photo deck ---- */
 .OutreachExample{
     display: flex;
-    flex-wrap: wrap;           /* drops the deck under the text on narrow screens */
+    flex-wrap: nowrap;           /* drops the deck under the text on narrow screens */
     align-items: center;
     gap: 32px;
 }
@@ -239,7 +241,7 @@ footer img{
     position: relative;
     width: min(100%, 440px);
     aspect-ratio: 4 / 3;
-    margin: 40px auto 90px;        /* room underneath for the controls */
+    margin-right: 20px;        /* room underneath for the controls */
     touch-action: pan-y;           /* vertical scrolling still works; horizontal swipes go to the deck */
     user-select: none;
     cursor: pointer;

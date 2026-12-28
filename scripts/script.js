@@ -289,7 +289,7 @@ class OutreachExample{
     createElement(){    
         const template = document.querySelector("#OutreachExampleTemplate");
         const example = template.content.cloneNode(true).querySelector(".Example");
-        const logo = example.querySelector(".OutreachExample img");
+        const logo = example.querySelector(".OutreachExampleLogo");
         const title = example.querySelector("#ExampleTitle");
         const content = example.querySelector(".OutreachExample .SectionBody");
         title.textContent = this.title;
